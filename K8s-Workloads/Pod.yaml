@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+name: nginx-azurefile
+spec:
+  containers:
+  - name: nginx
+    image: nginx:latest
+    volumeMounts:
+    - name: azure-storage
+      mountPath: "/mnt/azure"
+  volumes:
+  - name: azure-storage
+    persistentVolumeClaim:
+      claimName: azurefile-pvc
